@@ -1022,5 +1022,6 @@
     "fr": "↑/↓ choisir   enter aller   d supprimer   f1 aide   esc retour",
     "ru": "↑/↓ выбор   enter перейти   d удалить   f1 справка   esc назад"
   },
-  "Genel:": {"en": "General:", "de": "Allgemein:", "es": "General:", "fr": "Général :", "ru": "Общие:"}
+  "Genel:": {"en": "General:", "de": "Allgemein:", "es": "General:", "fr": "Général :", "ru": "Общие:"},
+  "Sohbet": {"en": "Chat", "de": "Chat", "es": "Chat", "fr": "Chat", "ru": "Чат"}
 }
