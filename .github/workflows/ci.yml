@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  # Bu proje AND'ın protokol ve dil paketlerini kullanır (go.mod'daki
+  # replace ../AND): AND'daki bir değişiklik onu da bozabilir. Haftada bir
+  # AND'ın güncel haliyle yeniden denenir.
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Arama motoru (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        working-directory: and-arama-motoru
+
+    steps:
+      - name: Kaynak kodu al
+        uses: actions/checkout@v4
+        with:
+          path: and-arama-motoru
+
+      # README'deki gibi: AND'ın kaynağı yan klasörde (../AND) durmalı.
+      - name: AND'ı yan klasöre al
+        uses: actions/checkout@v4
+        with:
+          repository: AND-community/AND
+          path: AND
+
+      - name: Go kur
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: and-arama-motoru/go.mod
+          cache-dependency-path: |
+            and-arama-motoru/go.sum
+            AND/go.sum
+
+      - name: Derle
+        run: go build ./...
+
+      - name: Testleri çalıştır
+        run: go test ./...
+
+      - name: Statik analiz
+        run: go vet ./...
+
+      # Biçim ve açık denetimleri işletim sisteminden bağımsız; bir kez yeter.
+      - name: Biçim denetimi
+        if: runner.os == 'Linux'
+        run: |
+          fark="$(gofmt -l .)"
+          if [ -n "$fark" ]; then
+            echo "::error::gofmt'e uymayan dosyalar (gofmt -w ile düzelt):"
+            echo "$fark"
+            exit 1
+          fi
+
+      # Kodun eriştiği her açık .github/govulncheck-izinli.txt'de gerekçesiyle
+      # listelenmiş olmalı; listede olmayan yeni bir açık CI'ı durdurur.
+      - name: Bilinen açık taraması
+        if: runner.os == 'Linux'
+        run: bash .github/scripts/govulncheck.sh

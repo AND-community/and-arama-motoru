@@ -1,0 +1,5 @@
+# CI'da govulncheck'in kabul ettiği bilinen açıklar. Her satır bir kimlikle
+# başlar; ardından neden kabul edildiği yazılır. Düzeltme yayınlanınca
+# bağımlılık güncellenir ve satır silinir.
+
+GO-2024-3218  go-libp2p-kad-dht: DHT sağlayıcı kayıtlarıyla sansür. Düzeltmesi yok; keşif yalnızca DHT'ye bağlı değil, mDNS ve bilinen-eş listesi de var (bkz. SECURITY.md, Bilinen sınırlamalar).

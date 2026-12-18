@@ -2,6 +2,7 @@
 
 [English](README.md) · **Türkçe**
 
+[![CI](https://github.com/AND-community/and-arama-motoru/actions/workflows/ci.yml/badge.svg)](https://github.com/AND-community/and-arama-motoru/actions/workflows/ci.yml)
 ![Go](https://img.shields.io/badge/Go-1.26%2B-00ADD8?logo=go&logoColor=white)
 ![Lisans](https://img.shields.io/badge/lisans-AGPL--3.0-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
